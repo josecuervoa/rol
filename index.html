@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo CAEP</title>
-<meta name="claude:search" content="Catálogo interactivo de armas, armaduras y equipo personal para un juego de rol de ciencia ficción con dados d6. Se busca por nombre o código, se filtra por categoría, habilidad, disponibilidad, legalidad y rango de precios, y se ve cada pieza con su dibujo y estadísticas. Cada personaje tiene saldo, un inventario con lo que ya tiene, un pedido con licencias, mercado negro y tiradas, peso cargado, y hay un comparador. Parecido a una tienda en línea o un catálogo de suministros.">
+<meta name="claude:search" content="Catálogo interactivo de armas, armaduras y equipo personal para un juego de rol de ciencia ficción con dados d6. Se busca por nombre o código, se filtra por categoría, habilidad, disponibilidad, legalidad y rango de precios, y se ve cada pieza con su dibujo y estadísticas. Cada personaje tiene saldo, un inventario con lo que ya tiene, un pedido con licencias, mercado negro y tiradas, peso cargado, y se pueden guardar y cargar los personajes en un archivo. Hay un comparador. Parecido a una tienda en línea o un catálogo de suministros.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -184,7 +184,7 @@ label.bm input{width:18px;height:18px;accent-color:var(--acc)}
 .sum .adj{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:4px 0}
 .sum .adj input{width:5.5em;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
 .sum .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.sum .acts .btn:first-child{flex:1}
+.sum .acts .btn:first-child{flex:1 0 100%}
 .note{font-size:13px;color:var(--mute);margin-top:8px}
 .scroll{overflow-x:auto}
 table.cmp{border-collapse:separate;border-spacing:0;font-size:14px;min-width:100%}
@@ -202,6 +202,17 @@ table.cmp .nm{all:unset;cursor:pointer;font-weight:700;text-decoration:underline
 .rules{font-size:14px;color:var(--mute);margin-top:18px}
 .rules summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:40px;display:flex;align-items:center}
 .rules ul{padding-left:18px;margin:6px 0}
+.io{padding:16px 22px 22px;display:grid;gap:22px;overflow:auto;max-height:calc(100dvh - 100px)}
+.io h3{margin:0 0 8px;font-size:18px}
+.io .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.io .filebtn{display:inline-flex;align-items:center;cursor:pointer}
+.io details{margin-top:10px}.io summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:15px}
+.io textarea{width:100%;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px;margin-bottom:8px}
+.imrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.imrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.imrow small{grid-column:2;color:var(--mute);font-size:13px}
+.imrow select{grid-column:2;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-size:15px;max-width:100%}
+#iodlg{width:min(640px,calc(100vw - 24px))}
 .inv h4{margin:14px 0 4px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){
  html{scroll-padding-top:130px}
@@ -304,8 +315,8 @@ table.cmp .nm{all:unset;cursor:pointer;font-weight:700;text-decoration:underline
 <div class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="Personaje y pedido">
  <div class="dhead">
   <div class="r1"><select id="prof" aria-label="Personaje"></select><button class="ib" id="profmenu" type="button" aria-label="Gestionar personajes" title="Nuevo, renombrar o borrar">⋯</button><button class="ib" id="cartx" type="button" aria-label="Cerrar">×</button></div>
-  <div class="r2" id="profedit" hidden><button class="lk" id="pnew" type="button">Nuevo personaje</button><button class="lk" id="pren" type="button">Renombrar</button><button class="lk" id="pdel" type="button">Borrar</button></div>
-  <div class="r2"><label for="saldo">Saldo (cr)</label><input id="saldo" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+  <div class="r2" id="profedit" hidden style="flex-wrap:wrap;gap:4px 10px"><button class="lk" id="pnew" type="button">Nuevo personaje</button><button class="lk" id="pren" type="button">Renombrar</button><button class="lk" id="pdel" type="button">Borrar</button><button class="lk" id="pio" type="button">Guardar o cargar archivo</button></div>
+  <div class="r2"><label for="saldo">Saldo (cr)</label><input id="saldo" type="number" inputmode="numeric" min="0" placeholder="0"><button class="lk" id="pio2" type="button">Guardar o cargar</button></div>
   <div class="dtabs" role="tablist"><button id="tabinv" role="tab" aria-selected="false" type="button">Inventario</button><button id="tabcart" role="tab" aria-selected="true" type="button">Pedido</button></div>
  </div>
  <div class="dbody" id="dbody"></div>
@@ -315,6 +326,20 @@ table.cmp .nm{all:unset;cursor:pointer;font-weight:700;text-decoration:underline
 <dialog id="dlg" aria-label="Ficha de la pieza"></dialog>
 <dialog id="cmpdlg" aria-label="Comparar piezas"></dialog>
 <dialog id="namedlg" aria-label="Nombre del personaje"><form id="nameform" style="padding:22px;display:grid;gap:12px;min-width:min(360px,80vw)"><b id="namettl">Nuevo personaje</b><input id="nameinp" maxlength="40" style="min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px" aria-label="Nombre"><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn ghost" id="namecancel">Cancelar</button><button class="btn" type="submit">Guardar</button></div></form></dialog>
+<dialog id="iodlg" aria-label="Guardar o cargar personajes"><div class="ihead"><div class="crumb"><b style="color:var(--ink);font-size:18px">Guardar o cargar personajes</b></div><button class="ib" data-close aria-label="Cerrar">×</button></div>
+ <div class="io">
+  <section><h3>Guardar en un archivo</h3>
+   <p class="note" style="margin-top:0">Guarda saldo, inventario y pedido para pasarlos a otro dispositivo, compartirlos con el grupo o tener una copia.</p>
+   <div class="chips" id="exwho"><button type="button" class="on" data-exw="one" aria-pressed="true">Solo este personaje</button><button type="button" data-exw="all" aria-pressed="false">Todos los personajes</button></div>
+   <div class="acts"><button class="btn" id="exdl" type="button">Descargar archivo</button><button class="btn ghost" id="excp" type="button">Copiar como texto</button></div>
+   <p class="note">Si la descarga no empieza (por ejemplo, al abrir la web dentro de Claude), usa «Copiar como texto» y pégalo en un archivo .json.</p>
+  </section>
+  <section><h3>Cargar desde un archivo</h3>
+   <label class="filebtn btn ghost" for="imfile">Elegir archivo .json</label><input id="imfile" type="file" accept=".json,application/json,text/plain" hidden>
+   <details><summary>O pegar el texto</summary><textarea id="imtxt" rows="4" aria-label="Texto del archivo de personajes" placeholder='{"app":"caep", …}'></textarea><button class="btn ghost" id="imparse" type="button">Leer texto</button></details>
+   <div id="imlist"></div>
+  </section>
+ </div></dialog>
 <div class="toast" id="toast" popover="manual" role="status"><span id="tmsg"></span><button id="tundo" type="button" hidden>Deshacer</button></div>
 
 <script>
@@ -729,6 +754,46 @@ $('nameform').addEventListener('submit',e=>{e.preventDefault();const n=$('namein
   $('namedlg').close();$('profedit').hidden=true;saveP();renderDrawer();refreshCards()});
 $('pdel').addEventListener('click',()=>{const ks=Object.keys(P.list);if(ks.length<2){toast('Tiene que quedar al menos un personaje');return}const prev=snapshot();const nm=me().name;delete P.list[P.cur];P.cur=Object.keys(P.list)[0];$('profedit').hidden=true;saveP();renderDrawer();refreshCards();undoable(`${nm} borrado`,prev)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('cart').classList.contains('open'))openDrawer(false);if($('side').classList.contains('open'))openSide(false)}if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('q').focus()}});
+
+/* export / import */
+let exw='one',imData=null;
+function exportObj(){
+  const ps=exw==='all'?Object.values(P.list):[me()];
+  const names={};for(const p of ps)for(const id of [...Object.keys(p.cart||{}),...Object.keys(p.inv||{})])if(byId[id])names[id]=byId[id].n;
+  return {app:'caep',v:1,guardado:new Date().toLocaleString('es-ES'),personajes:ps.map(p=>({nombre:p.name,saldo:p.saldo??null,inventario:p.inv||{},pedido:p.cart||{}})),nombres:names};
+}
+function exportName(){const d=new Date(),z=n=>String(n).padStart(2,'0');const who=exw==='all'?'todos':fold(me().name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'personaje';return `caep-${who}-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.json`}
+$('exwho').addEventListener('click',e=>{const b=e.target.closest('[data-exw]');if(!b)return;exw=b.dataset.exw;$('exwho').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
+let DL;try{const u=window.claude?.use;if(typeof u==='function')u.call(window.claude,'downloads').then(n=>{DL=n}).catch(()=>{})}catch(e){}
+$('exdl').addEventListener('click',async()=>{
+  if(DL){try{await DL.save({filename:exportName(),data:JSON.stringify(exportObj(),null,1)});toast('Archivo guardado: '+exportName())}catch(err){if(err?.code!=='declined')toast('No se pudo guardar aquí: usa «Copiar como texto»')}return}
+  if(window.claude){toast('Aquí no se puede descargar: usa «Copiar como texto»');return}
+  try{const blob=new Blob([JSON.stringify(exportObj(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=exportName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Archivo preparado: '+exportName())}catch(err){toast('No se pudo descargar: usa «Copiar como texto»')}});
+$('excp').addEventListener('click',()=>copy(JSON.stringify(exportObj()),'Copiado. Pégalo en un archivo .json'));
+function remap(obj,names){const out={};for(const [id,v] of Object.entries(obj||{})){let k=id;const nm=names&&names[id];if(nm&&(!byId[id]||byId[id].n!==nm)){const f=D.find(x=>x.n===nm);if(f)k=String(f.id)}if(byId[k])out[k]=v}return out}
+function readImport(txt){
+  let j;try{j=JSON.parse(txt)}catch(e){toast('Ese archivo no es un JSON válido');return}
+  if(!j||j.app!=='caep'||!Array.isArray(j.personajes)){toast('El archivo no tiene personajes de este catálogo');return}
+  imData=j;const names=Object.values(P.list).map(p=>p.name);
+  $('imlist').innerHTML=`<p class="note">Elige qué personajes cargar. Los que ya tienes no se borran.</p>`+j.personajes.map((p,i)=>{
+    const ni=Object.values(p.inventario||{}).reduce((a,b)=>a+(+b||0),0),nc=Object.values(p.pedido||{}).reduce((a,b)=>a+(+b?.q||0),0);const dup=names.includes(p.nombre);
+    return `<label class="imrow"><input type="checkbox" data-imi="${i}" checked><b>${esc(p.nombre||'Sin nombre')}</b><small>${p.saldo!=null?fmt(p.saldo)+' cr · ':''}${ni} en inventario · ${nc} en pedido${dup?' · ya tienes uno con este nombre':''}</small>${dup?`<select data-imm="${i}" aria-label="Qué hacer con ${esc(p.nombre)}"><option value="copy">Añadirlo como otro personaje</option><option value="replace">Sustituir el que ya tengo</option></select>`:''}</label>`}).join('')+`<div class="acts"><button class="btn" id="imgo" type="button">Cargar seleccionados</button></div>`;
+}
+$('imfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;readImport(await f.text());e.target.value=''});
+$('imparse').addEventListener('click',()=>readImport($('imtxt').value));
+$('imlist').addEventListener('click',e=>{if(e.target.id!=='imgo'||!imData)return;
+  const prev=snapshot();let n=0,last=null;
+  $('imlist').querySelectorAll('[data-imi]').forEach(cb=>{if(!cb.checked)return;const i=+cb.dataset.imi,p=imData.personajes[i];
+    const data={name:String(p.nombre||'Personaje').slice(0,40),saldo:p.saldo==null||isNaN(+p.saldo)?null:+p.saldo,inv:{},cart:{}};
+    for(const [k,v] of Object.entries(remap(p.inventario,imData.nombres)))if(+v>0)data.inv[k]=Math.floor(+v);
+    for(const [k,v] of Object.entries(remap(p.pedido,imData.nombres)))if(v&&+v.q>0)data.cart[k]={q:Math.floor(+v.q),bm:!!v.bm};
+    const mode=$('imlist').querySelector(`[data-imm="${i}"]`)?.value;const ex=Object.entries(P.list).find(([k,q])=>q.name===data.name);
+    if(ex&&mode==='replace'){P.list[ex[0]]=data;last=ex[0]}else{if(ex){let c=2;while(Object.values(P.list).some(q=>q.name===`${data.name} (${c})`))c++;data.name=`${data.name} (${c})`}const k='p'+Date.now().toString(36)+i;P.list[k]=data;last=k}
+    n++});
+  if(!n){toast('No has marcado ningún personaje');return}
+  P.cur=last;saveP();imData=null;$('imlist').innerHTML='';$('iodlg').close();renderDrawer();refreshCards();undoable(n===1?'Personaje cargado':`${n} personajes cargados`,prev)});
+for(const b of ['pio','pio2'])$(b).addEventListener('click',()=>{imData=null;$('imlist').innerHTML='';$('iodlg').showModal()});
+$('iodlg').addEventListener('click',e=>{if(e.target===$('iodlg'))$('iodlg').close()});
 addEventListener('hashchange',()=>{const m=location.hash.match(/^#o(\d+)$/);if(m)openItem(+m[1])});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',list.map(it=>({Nombre:it.n,Categoría:it.cap+' / '+it.sec+' / '+it.sub,Coste:it.coste||'',Daño:it.dano||'',Alcance:it.alc||'',Protección:it.prot||'',Peso:it.peso||'',Disponibilidad:it.disp||'',Habilidad:it.hab||'',Especial:it.esp||'',Página:it.p}))));
 
