@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo CAEP</title>
-<meta name="claude:search" content="Catálogo interactivo de armas, armaduras y equipo personal para un juego de rol de ciencia ficción con dados d6. Se busca por nombre o código, se filtra por categoría, habilidad, disponibilidad, legalidad y rango de precios, y se ve cada pieza con su dibujo y estadísticas. Cada personaje tiene saldo, un inventario con lo que ya tiene, un pedido con licencias, mercado negro y tiradas, peso cargado, y se pueden guardar y cargar los personajes en un archivo. Hay un comparador. Parecido a una tienda en línea o un catálogo de suministros.">
+<meta name="claude:search" content="Catálogo interactivo de armas, armaduras y equipo personal para un juego de rol de ciencia ficción con dados d6. Se busca por nombre o código, se filtra por categoría, habilidad, disponibilidad, legalidad y rango de precios, y se ve cada pieza con su dibujo y estadísticas. Cada personaje tiene saldo, un inventario con lo que ya tiene, un pedido con licencias, mercado negro y tiradas, peso cargado, y se pueden guardar y cargar los personajes en un archivo. Hay un comparador y una vista de tabla para ver muchas piezas a la vez. Parecido a una tienda en línea o un catálogo de suministros.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -240,6 +240,61 @@ table.cmp .nm{all:unset;cursor:pointer;font-weight:700;text-decoration:underline
  .tabs button span{font-size:13px}
 }
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h2{font-size:14px}.price{font-size:17px}.card .body{padding:10px}.foot .price{flex:1 0 100%}.foot .add,.foot .qty{margin-left:0;flex:1;justify-content:space-between}.foot .add{padding:0 8px}.ibody{padding:12px 16px 20px}}
+
+/* v3: tarjetas limpias, tabla, móvil, legalidad */
+.card{position:relative}
+.card .mnu{position:absolute;right:6px;top:6px;z-index:2;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+.card .mnu:hover{border-color:var(--ink)}
+.card .cmpb{position:absolute;left:8px;bottom:8px;background:var(--acc);color:#fff;font-size:13px;border-radius:6px;padding:1px 7px;font-weight:600}
+.cmenu{position:fixed;z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0005;padding:6px;display:none;width:250px}
+.cmenu.on{display:block}
+.cmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;min-height:44px;font-size:15px}
+.cmenu button:hover{background:var(--chip)}
+.tag.Legal{background:#2f7d45;color:#fff}.tag.Licencia{background:#2a5fa8;color:#fff}.tag.Restringido{background:#e3a51c;color:#1b1b1b}.tag.Militar{background:#c4162f;color:#fff}.tag.Ilegal{background:#1b1b1b;color:#fff;outline:0;box-shadow:inset 0 -3px #c4162f,0 0 0 1px #c4162f}
+.vt{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-left:auto}
+.vt button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:600;font-size:15px}
+.vt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar select{margin-left:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.lst{border-collapse:collapse;width:100%;font-size:15px}
+table.lst th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.lst td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.lst tr:last-child td{border-bottom:0}
+table.lst .im{width:68px;padding:4px 4px 4px 8px}
+table.lst .im img,table.lst .im span{width:60px;height:42px;object-fit:contain;background:var(--well);border-radius:6px;display:block}
+table.lst .nm{all:unset;cursor:pointer;font-weight:700;line-height:1.25}
+table.lst .nm:hover{text-decoration:underline}
+table.lst .nm:focus-visible{outline:3px solid var(--acc)}
+table.lst small{display:block;color:var(--mute);font-size:13px}
+table.lst .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.lst .nw{white-space:nowrap}
+table.lst .ac{text-align:right;white-space:nowrap}
+table.lst .add{background:var(--ink);color:var(--bg);border:0;border-radius:8px;min-height:40px;padding:0 12px;font-weight:700}
+table.lst .add:hover{background:var(--acc);color:#fff}
+table.lst .qty button{width:34px;height:34px;font-size:18px}
+table.lst tr.incart td{background:var(--chip)}
+@media(max-width:600px){
+ .hero{padding:10px 16px 2px}
+ h1{font-size:22px}
+ .top{padding-top:8px;transition:transform .2s}
+ .top.hide{transform:translateY(-100%)}
+ .hud{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--band);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:none;box-shadow:0 -6px 20px #0004}
+ .hud button{min-height:52px;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:0 4px;font-size:14px}
+ .hud button b{font-size:12px;padding:0 6px}
+ .hud .who span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .hud .who small{font-size:12px}
+ body{padding-bottom:84px}
+ .toast{bottom:88px}
+ .bar{gap:8px}
+ .bar .count{order:3;flex-basis:100%;font-size:16px}
+ .bar .count span{font-size:14px}
+ .bar select{flex:1;min-width:0}
+ .vt{margin-left:0}
+ .vt button{padding:0 10px;font-size:14px}
+ table.lst{font-size:14px}
+ table.lst .im{display:none}
+}
+@media(prefers-reduced-motion:reduce){.top{transition:none}}
 </style>
 </head>
 <body>
@@ -301,6 +356,7 @@ table.cmp .nm{all:unset;cursor:pointer;font-weight:700;text-decoration:underline
   <div class="bar">
    <button id="filtbtn" type="button">Filtros <b id="filtn" hidden>0</b></button>
    <div class="count" id="count" aria-live="polite">…</div>
+   <div class="vt" role="group" aria-label="Vista"><button type="button" id="vcards" aria-pressed="true">Fichas</button><button type="button" id="vtable" aria-pressed="false">Tabla</button></div>
    <select id="sort" aria-label="Ordenar"></select>
   </div>
   <div class="quick" id="quick"></div>
@@ -340,6 +396,7 @@ table.cmp .nm{all:unset;cursor:pointer;font-weight:700;text-decoration:underline
    <div id="imlist"></div>
   </section>
  </div></dialog>
+<div class="cmenu" id="cmenu" role="menu" aria-label="Opciones de la pieza"></div>
 <div class="toast" id="toast" popover="manual" role="status"><span id="tmsg"></span><button id="tundo" type="button" hidden>Deshacer</button></div>
 
 <script>
@@ -350,6 +407,10 @@ const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const stem=w=>w.length>4?w.replace(/(es|os|as|o|a|s)$/,''):w;
 const fmt=n=>n==null?'—':(n<0?'-':'')+String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const kgf=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1});
+const RG=/\/?\s*(\d[\d.]*)\s*-\s*(\d[\d.]*)\s*\/\s*(\d[\d.]*)\s*-\s*(\d[\d.]*)\s*\/\s*(\d[\d.]*)\s*-\s*(\d[\d.]*)\s*\/?/g;
+const alcF=a=>String(a||'').replace(RG,(m,a1,b1,a2,b2,a3,b3)=>` ${a1}–${b1} · ${a2}–${b2} · ${a3}–${b3} `).replace(/\s+([.,;:)])/g,'$1').replace(/\s+/g,' ').trim();
+const alcL=a=>{const t=String(a||'').trim();const m=t.match(/^\/?(\d[\d.]*)-(\d[\d.]*)\/(\d[\d.]*)-(\d[\d.]*)\/(\d[\d.]*)-(\d[\d.]*)\/?$/);return m?`Corto ${m[1]}–${m[2]} · medio ${m[3]}–${m[4]} · largo ${m[5]}–${m[6]}`:alcF(t)};
+const pesoF=it=>{const p=String(it.peso||'').trim();if(!p)return '';if(/^-\s*(kgrs?\.?)?$/i.test(p))return '—';if(/^[\d.,]+$/.test(p))return p+' kg';return p.replace(/\s*\bkgrs?\b\.?/gi,' kg').replace(/\s+/g,' ')};
 const AV=['Extendido','Común','Especializado','Raro','Extraño'];
 const LG=['Legal','Licencia','Restringido','Militar','Ilegal'];
 const CAPS=['Armas','Protección','Equipo'];
@@ -365,7 +426,7 @@ function fill(){document.querySelectorAll('img[data-h]:not([src])').forEach(el=>
 function pack(i){if(!PP[i])PP[i]=fetch(`img/p${i}.json`).then(r=>r.json()).then(j=>{Object.assign(IMG,j);fill()}).catch(()=>{delete PP[i]});return PP[i]}
 function need(hs){for(const h of hs||[])if(!IMG[h]&&PACKOF[h]!=null)pack(PACKOF[h])}
 
-const S0=()=>({cap:'',sec:'',sub:'',q:'',pmin:null,pmax:null,av:[],lg:[],hab:'',kg:null,img:false,dmg:false,afford:false,quick:'',sort:'rel'});
+const S0=()=>({cap:'',sec:'',sub:'',q:'',pmin:null,pmax:null,av:[],lg:[],hab:'',kg:null,img:false,dmg:false,afford:false,quick:'',sort:'rel',view:'cards'});
 const S=Object.assign(S0(),store.get('filters2',{}));S.av=new Set(S.av||[]);S.lg=new Set(S.lg||[]);S.shown=PAGE;
 function saveFilters(){store.set('filters2',{...S,av:[...S.av],lg:[...S.lg],shown:undefined,qw:undefined})}
 
@@ -468,23 +529,41 @@ function card(it){
   const im=it.img&&it.img[0];
   const st=[];
   if(it.dano)st.push(`<div>Daño <b>${esc(it.dano)}</b></div>`);
-  if(it.alc)st.push(`<div>Alcance <b>${esc(it.alc)}</b></div>`);
+  if(it.alc)st.push(`<div title="${esc(alcL(it.alc))}">Alcance <b>${esc(alcF(it.alc))}</b></div>`);
   if(it.prot)st.push(`<div>Protección <b>${esc(it.prot)}</b></div>`);
-  if(it.peso)st.push(`<div>Peso <b>${esc(it.peso)}</b></div>`);
+  if(it.peso)st.push(`<div>Peso <b>${esc(pesoF(it))}</b></div>`);
   const inC=cmp.includes(it.id),q=cartQ(it.id),h=invQ(it.id);
   return `<article class="card ${q?'incart':''}">
-   <button class="pic" data-open="${it.id}" aria-label="Ver ficha de ${esc(it.n)}">${im?I(im):'<span class="ph">Sin dibujo en el compendio</span>'}${it.img&&it.img.length>1?`<span class="many">${it.img.length} dibujos</span>`:''}${h?`<span class="own">En tu inventario: ${h}</span>`:''}</button>
+   <button class="pic" data-open="${it.id}" aria-label="Ver ficha de ${esc(it.n)}">${im?I(im):'<span class="ph">Sin dibujo en el compendio</span>'}${it.img&&it.img.length>1?`<span class="many">${it.img.length} dibujos</span>`:''}${h?`<span class="own">En tu inventario: ${h}</span>`:''}${inC?'<span class="cmpb">Comparando</span>':''}</button>
+   <button class="mnu" type="button" data-menu="${it.id}" aria-haspopup="menu" aria-label="Más opciones: ${esc(it.n)}" title="Comparar o apuntar en el inventario">⋯</button>
    <div class="body">
     <div class="sub">${esc(it.sub)}</div>
     <h2><button data-open="${it.id}">${esc(it.n)}</button></h2>
     <div class="stats">${st.slice(0,3).join('')}</div>
     <div class="tags">${it.av?`<span class="tag">${esc(it.av)}</span>`:''}${it.lg?`<span class="tag ${esc(it.lg)}">${esc(it.lg)}</span>`:''}</div>
-    <div class="r2"><label class="cmpt"><input type="checkbox" data-cmp="${it.id}" ${inC?'checked':''}> Comparar</label><button class="have ${h?'on':''}" data-have="${it.id}" title="Añadir a mi inventario sin comprar">${h?`Tengo ${h} ＋`:'＋ Lo tengo'}</button></div>
     <div class="foot"><div class="price">${it.c!=null?fmt(it.c)+' <small>cr</small>':'<small>'+esc(it.coste||'—')+'</small>'}</div>
      ${q?`<div class="qty" aria-label="En el pedido"><button data-cq="${it.id}" data-d="-1" aria-label="Quitar uno">−</button><span>${q}</span><button data-cq="${it.id}" data-d="1" aria-label="Añadir uno">+</button></div>`:`<button class="add" data-add="${it.id}">Añadir</button>`}</div>
    </div></article>`;
 }
 let list=[];
+function row(it){
+  const im=it.img&&it.img[0],q=cartQ(it.id),h=invQ(it.id);
+  return `<tr class="${q?'incart':''}"><td class="im">${im?I(im):'<span></span>'}</td>
+   <td><button class="nm" data-open="${it.id}">${esc(it.n)}</button><small>${esc(it.sub)}${h?` · tienes ${h}`:''}</small></td>
+   ${TC.d?`<td class="nw">${esc(String(it.dano||'').split(/\.\s|;/)[0])}</td>`:''}${TC.a?`<td>${esc(alcF(it.alc))}</td>`:''}${TC.p?`<td class="nw">${esc(it.prot||'')}</td>`:''}
+   <td class="nw">${esc(pesoF(it))}</td>
+   <td><div class="tags">${it.av?`<span class="tag">${esc(it.av)}</span>`:''}${it.lg?`<span class="tag ${esc(it.lg)}">${esc(it.lg)}</span>`:''}</div></td>
+   <td class="n">${it.c!=null?fmt(it.c)+' cr':esc(it.coste||'—')}</td>
+   <td class="ac">${q?`<div class="qty"><button data-cq="${it.id}" data-d="-1" aria-label="Quitar uno">−</button><span>${q}</span><button data-cq="${it.id}" data-d="1" aria-label="Añadir uno">+</button></div>`:`<button class="add" data-add="${it.id}">Añadir</button>`}</td></tr>`;
+}
+let TC={};
+function listHTML(){
+  const sl=list.slice(0,S.shown);
+  if(S.view!=='table')return sl.map(card).join('');
+  TC={d:sl.some(x=>x.dano),a:sl.some(x=>x.alc),p:sl.some(x=>x.prot)};
+  return `<div class="tbl"><table class="lst"><thead><tr><th class="im"></th><th>Pieza</th>${TC.d?'<th>Daño</th>':''}${TC.a?'<th>Alcance (corto · medio · largo)</th>':''}${TC.p?'<th>Protección</th>':''}<th>Peso</th><th>Disponibilidad</th><th class="n">Precio</th><th></th></tr></thead><tbody>${sl.map(row).join('')}</tbody></table></div>`;
+}
+function setView(){$('grid').className=S.view==='table'?'':'grid';$('vcards').setAttribute('aria-pressed',S.view!=='table');$('vtable').setAttribute('aria-pressed',S.view==='table')}
 function compute(){
   S.qw=fold(S.q).replace(/[^a-z0-9ñ\s]/g,' ').split(/\s+/).filter(Boolean).map(stem);
   list=D.filter(it=>match(it));
@@ -496,7 +575,7 @@ function apply(resetScroll){
   renderTabs();renderTree();renderChips();renderHist();renderActive();
   $('count').innerHTML=`${fmt(list.length)} <span>${list.length===1?'pieza':'piezas'}</span>`;
   $('sidego').textContent=`Ver ${fmt(list.length)} ${list.length===1?'pieza':'piezas'}`;
-  $('grid').innerHTML=list.length?list.slice(0,S.shown).map(card).join(''):(S.quick==='mine'&&!invN()?'<div class="empty">Tu inventario está vacío. Quita este filtro y pulsa «Lo tengo» en lo que ya lleves.</div>':S.quick==='want'&&!totals().n?'<div class="empty">Tu pedido está vacío. Quita este filtro y pulsa «Añadir» en lo que quieras.</div>':`<div class="empty">Nada coincide${S.q?` con «${esc(S.q)}»`:''}. Prueba a quitar algún filtro.</div>`);
+  setView();$('grid').innerHTML=list.length?listHTML():(S.quick==='mine'&&!invN()?'<div class="empty">Tu inventario está vacío. Quita este filtro y, en lo que ya lleves, abre el menú ⋯ y pulsa «Lo tengo».</div>':S.quick==='want'&&!totals().n?'<div class="empty">Tu pedido está vacío. Quita este filtro y pulsa «Añadir» en lo que quieras.</div>':`<div class="empty">Nada coincide${S.q?` con «${esc(S.q)}»`:''}. Prueba a quitar algún filtro.</div>`);
   $('more').hidden=list.length<=S.shown;
   $('more').textContent=`Mostrar más (quedan ${fmt(list.length-S.shown)})`;
   fill();list.slice(0,S.shown).forEach(it=>need(it.img));
@@ -517,7 +596,7 @@ function renderActive(){
   const nf=a.filter(x=>x[0]!=='q').length;$('filtn').hidden=!nf;$('filtn').textContent=nf;
 }
 function rm(k){
-  if(k==='all'){const so=S.sort;Object.assign(S,S0(),{sort:so});S.av=new Set();S.lg=new Set()}
+  if(k==='all'){const so=S.sort;Object.assign(S,S0(),{sort:so,view:S.view});S.av=new Set();S.lg=new Set()}
   else if(k==='q')S.q='';else if(k==='quick')S.quick='';
   else if(k==='sub')S.sub='';else if(k==='sec'){S.sec='';S.sub=''}
   else if(k==='price'){S.pmin=S.pmax=null}
@@ -532,7 +611,7 @@ let dq=1,dbm=false,cur=null;
 function openItem(id){
   const it=byId[id];if(!it)return;cur=it;const c=me().cart[id];dq=c?.q||1;dbm=c?c.bm:needsBM(it);
   const idx=list.findIndex(x=>x.id===id);
-  const rows=[['Tipo',it.tipo],['Habilidad',it.hab],['Daño',it.dano],['Alcance',it.alc],['Protección',it.prot],['Penalización',it.pen],['Dificultad',it.dif],['Peso',it.peso],['Disponibilidad',it.disp],['Coste',it.coste],...Object.entries(it.extra||{})].filter(r=>r[1]);
+  const rows=[['Tipo',it.tipo],['Habilidad',it.hab],['Daño',it.dano],['Alcance',it.alc&&alcL(it.alc)],['Protección',it.prot],['Penalización',it.pen],['Dificultad',it.dif],['Peso',it.peso&&pesoF(it)],['Disponibilidad',it.disp],['Coste',it.coste],...Object.entries(it.extra||{})].filter(r=>r[1]);
   $('dlg').innerHTML=`<div class="dlg">
    <div class="gal">${(it.img||[]).map(s=>I(s,'Dibujo de '+it.n)).join('')||'<div class="ph">Esta pieza no tiene dibujo en el compendio</div>'}</div>
    <div class="info">
@@ -559,7 +638,7 @@ function renderBuy(){
   const qty=`<div class="qty"><button data-dq="-1" aria-label="Menos">−</button><span>${dq}</span><button data-dq="1" aria-label="Más">+</button></div>`;
   const btn=`<button class="btn" data-dadd>${inC?'Actualizar pedido':'Añadir al pedido'}</button>`;
   const hv=invQ(it.id);
-  const status=(inC?`<span class="incart">Ya en el pedido: ${inC}</span>`:'')+`<button class="btn ghost" data-dhave>${hv?`Ya lo tengo (${hv}) · añadir ${dq}`:`Ya lo tengo · añadir ${dq} al inventario`}</button>`;
+  const status=(inC?`<span class="incart">Ya en el pedido: ${inC}</span>`:'')+`<button class="btn ghost" data-dcmp>${cmp.includes(it.id)?'Quitar de comparar':'Comparar'}</button><button class="btn ghost" data-dhave>${hv?`Ya lo tengo (${hv}) · añadir ${dq}`:`Ya lo tengo · añadir ${dq} al inventario`}</button>`;
   if(it.c==null){b.innerHTML=`<div class="row t"><span>Precio</span><span>${esc(it.coste||'Consultar al DJ')}</span></div><div class="act">${qty}${btn}${status}</div>`;return}
   const base=it.c,lic=(!dbm&&it.lg==='Licencia')?base*0.1:0,u=unitPrice(it,dbm);
   b.innerHTML=`<div class="row"><span>Precio de catálogo</span><span>${fmt(base)} cr</span></div>
@@ -624,8 +703,8 @@ function renderDrawer(){
   }else{
     const ids=Object.keys(inv).filter(id=>byId[id]);
     $('dbody').innerHTML=ids.length?ids.map(id=>{const it=byId[id];return `<div class="line">${it.img?I(it.img[0]):'<div class="ni"></div>'}
-      <div class="nm"><button data-open="${it.id}">${esc(it.n)}</button><small>${esc(it.peso||'')}${it.dano?' · Daño '+esc(it.dano):''}${it.prot?' · Prot. '+esc(it.prot):''}</small>
-       <div class="ctl"><div class="qty"><button data-iq="${it.id}" data-d="-1" aria-label="Quitar uno">−</button><span>${inv[id]}</span><button data-iq="${it.id}" data-d="1" aria-label="Añadir uno">+</button></div></div></div><div class="r"></div></div>`}).join(''):'<div class="empty">Tu inventario está vacío.<br>Pulsa «Lo tengo» en cualquier pieza del catálogo para apuntar lo que ya llevas. Lo que compres desde el pedido también aparecerá aquí.</div>';
+      <div class="nm"><button data-open="${it.id}">${esc(it.n)}</button><small>${esc(pesoF(it))}${it.dano?' · Daño '+esc(it.dano):''}${it.prot?' · Prot. '+esc(it.prot):''}</small>
+       <div class="ctl"><div class="qty"><button data-iq="${it.id}" data-d="-1" aria-label="Quitar uno">−</button><span>${inv[id]}</span><button data-iq="${it.id}" data-d="1" aria-label="Añadir uno">+</button></div></div></div><div class="r"></div></div>`}).join(''):'<div class="empty">Tu inventario está vacío.<br>Abre cualquier pieza, o su menú ⋯, y pulsa «Lo tengo» para apuntar lo que ya llevas. Lo que compres desde el pedido también aparecerá aquí.</div>';
     const kg=invKg();
     $('sum').innerHTML=`<div class="row t"><span>Peso cargado</span><span>${kgf(kg)} kg</span></div><div class="row"><span>Categoría de peso (armadura a la mitad)</span><span>${wcat(kg)}</span></div><div class="acts"><button class="btn dark" id="copyinv" type="button">Copiar inventario</button><button class="btn ghost" data-view="mine" type="button">Verlo en el catálogo</button></div><div class="note">Pedido, saldo e inventario se guardan en este navegador, por personaje.</div>`;
   }
@@ -636,7 +715,7 @@ function cartText(){
   return `Pedido de ${me().name}\n${L.join('\n')}\n${T.adjv?`Ajuste del DJ: ${adj} %\n`:''}Total: ${fmt(T.t)} cr${me().saldo!=null?`\nSaldo tras la compra: ${fmt(me().saldo-T.t)} cr`:''}`;
 }
 function invText(){
-  const inv=me().inv||{};const L=Object.entries(inv).filter(([id])=>byId[id]).map(([id,q])=>{const it=byId[id];return `${q} × ${it.n}${it.dano?' (Daño '+it.dano+')':''}${it.prot?' (Prot. '+it.prot+')':''}${it.peso?' — '+it.peso:''}`});
+  const inv=me().inv||{};const L=Object.entries(inv).filter(([id])=>byId[id]).map(([id,q])=>{const it=byId[id];return `${q} × ${it.n}${it.dano?' (Daño '+it.dano+')':''}${it.prot?' (Prot. '+it.prot+')':''}${it.peso?' — '+pesoF(it):''}`});
   const kg=invKg();return `Inventario de ${me().name}\n${L.join('\n')}\nPeso: ${kgf(kg)} kg (${wcat(kg)})${me().saldo!=null?`\nSaldo: ${fmt(me().saldo)} cr`:''}`;
 }
 async function copy(t,m){try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('No se pudo copiar')}}
@@ -648,8 +727,8 @@ const pnum=s=>{const m=String(s||'').match(/[+-]?\d+(?:[.,]\d+)?/);return m?pars
 function openCmp(){
   const its=cmp.map(id=>byId[id]).filter(Boolean);
   const F=[['',it=>it.img?I(it.img[0]):''],['Nombre',it=>`<button class="nm" data-open="${it.id}">${esc(it.n)}</button>`],['Categoría',it=>esc(it.sub)],
-   ['Coste',it=>it.c!=null?fmt(it.c)+' cr':esc(it.coste),it=>it.c,'min'],['Daño',it=>esc(it.dano),it=>it.pips,'max'],['Alcance',it=>esc(it.alc)],
-   ['Protección',it=>esc(it.prot),it=>pnum(it.prot),'max'],['Penalización',it=>esc(it.pen)],['Peso',it=>esc(it.peso),it=>it.kg,'min'],
+   ['Coste',it=>it.c!=null?fmt(it.c)+' cr':esc(it.coste),it=>it.c,'min'],['Daño',it=>esc(it.dano),it=>it.pips,'max'],['Alcance',it=>esc(alcF(it.alc))],
+   ['Protección',it=>esc(it.prot),it=>pnum(it.prot),'max'],['Penalización',it=>esc(it.pen)],['Peso',it=>esc(pesoF(it)),it=>it.kg,'min'],
    ['Habilidad',it=>esc(it.hab)],['Disponibilidad',it=>esc(it.disp)],['Especial',it=>esc(it.esp)],['',it=>cartQ(it.id)?`<span class="incart">En el pedido: ${cartQ(it.id)}</span>`:`<button class="btn dark" data-add="${it.id}">Añadir</button>`],['',it=>`<button class="btn ghost" data-cmp-rm="${it.id}">Quitar</button>`]];
   const rows=F.filter(([k,f])=>!k||its.some(it=>f(it))).map(([k,f,v,mode])=>{
     let best=null;if(v&&its.length>1){const vals=its.map(v).filter(x=>x!=null);if(vals.length>1&&new Set(vals).size>1)best=mode==='min'?Math.min(...vals):Math.max(...vals)}
@@ -661,7 +740,7 @@ function openCmp(){
 function refreshCards(){
   if(S.quick==='mine'||S.quick==='want'){compute();$('count').innerHTML=`${fmt(list.length)} <span>${list.length===1?'pieza':'piezas'}</span>`}
   if(D.length)renderChips();
-  const y=scrollY;$('grid').innerHTML=list.length?'':`<div class="empty">Aquí no hay nada todavía.</div>`;$('grid').innerHTML=list.length?list.slice(0,S.shown).map(card).join(''):$('grid').innerHTML;fill();scrollTo(0,y);
+  const y=scrollY;$('grid').innerHTML=list.length?'':`<div class="empty">Aquí no hay nada todavía.</div>`;$('grid').innerHTML=list.length?listHTML():$('grid').innerHTML;fill();scrollTo(0,y);
   if($('cart').classList.contains('open'))renderDrawer();else renderHud();
   if(cur)renderBuy();if($('cmpdlg').open)openCmp();
 }
@@ -679,9 +758,28 @@ function openDrawer(on){$('cart').classList.toggle('open',on);$('shade').classLi
 function openSide(on){$('side').classList.toggle('open',on);$('shade').classList.toggle('on',on);if(on)setTimeout(()=>$('sidex').focus(),50);lock()}
 
 /* events */
+function closeMenu(focus){const m=$('cmenu');if(!m.classList.contains('on'))return;m.classList.remove('on');const b=document.querySelector(`[data-menu="${m.dataset.id}"]`);if(b)b.setAttribute('aria-expanded','false');if(focus&&b)b.focus();m.dataset.id=''}
+function openMenu(b,id){
+  const m=$('cmenu');if(m.classList.contains('on')&&m.dataset.id==id){closeMenu();return}
+  closeMenu();const it=byId[id];if(!it)return;const h=invQ(id),c=cmp.includes(id);
+  m.innerHTML=`<button role="menuitem" type="button" data-mcmp="${id}">${c?'Quitar de comparar':'Añadir a comparar'}</button><button role="menuitem" type="button" data-have="${id}">${h?`Lo tengo: sumar otro (llevas ${h})`:'Lo tengo: apuntar en el inventario'}</button><button role="menuitem" type="button" data-open="${id}">Ver ficha completa</button>`;
+  m.dataset.id=id;m.classList.add('on');b.setAttribute('aria-expanded','true');
+  const r=b.getBoundingClientRect(),w=m.offsetWidth,hh=m.offsetHeight;
+  m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';
+  m.style.top=(r.bottom+4+hh>innerHeight-8?Math.max(8,r.top-hh-4):r.bottom+4)+'px';
+  m.querySelector('button').focus();
+}
+addEventListener('scroll',()=>closeMenu(),{passive:true});
+$('cmenu').addEventListener('keydown',e=>{const bs=[...$('cmenu').querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(e.key==='ArrowDown'){bs[(i+1)%bs.length].focus();e.preventDefault()}if(e.key==='ArrowUp'){bs[(i-1+bs.length)%bs.length].focus();e.preventDefault()}if(e.key==='Escape'||e.key==='Tab'){closeMenu(e.key==='Escape');if(e.key==='Escape')e.stopPropagation()}});
 document.addEventListener('click',e=>{
+  if(!e.target.closest('#cmenu')&&!e.target.closest('[data-menu]'))closeMenu();
   const t=e.target.closest('button,[data-open]');if(!t)return;
   const d=t.dataset;
+  if(t.closest('#cmenu'))closeMenu();
+  if(d.menu){openMenu(t,+d.menu);return}
+  if(d.mcmp){toggleCmp(+d.mcmp);refreshCards();return}
+  if(d.dcmp!=null){toggleCmp(cur.id);refreshCards();return}
+  if(t.id==='vcards'||t.id==='vtable'){S.view=t.id==='vtable'?'table':'cards';apply();return}
   if(d.cap!=null){S.cap=d.cap;S.sec='';S.sub='';refilter();return}
   if(d.sec!=null){S.sec=d.sec;S.sub=d.sub||'';refilter();return}
   if(d.av){S.av.has(d.av)?S.av.delete(d.av):S.av.add(d.av);refilter();return}
@@ -795,7 +893,10 @@ $('imlist').addEventListener('click',e=>{if(e.target.id!=='imgo'||!imData)return
 for(const b of ['pio','pio2'])$(b).addEventListener('click',()=>{imData=null;$('imlist').innerHTML='';$('iodlg').showModal()});
 $('iodlg').addEventListener('click',e=>{if(e.target===$('iodlg'))$('iodlg').close()});
 addEventListener('hashchange',()=>{const m=location.hash.match(/^#o(\d+)$/);if(m)openItem(+m[1])});
-addEventListener('claude:export',e=>e.detail.setRows('#grid',list.map(it=>({Nombre:it.n,Categoría:it.cap+' / '+it.sec+' / '+it.sub,Coste:it.coste||'',Daño:it.dano||'',Alcance:it.alc||'',Protección:it.prot||'',Peso:it.peso||'',Disponibilidad:it.disp||'',Habilidad:it.hab||'',Especial:it.esp||'',Página:it.p}))));
+{let ly=scrollY;const top=document.querySelector('.top'),mq=matchMedia('(max-width:600px)');
+addEventListener('scroll',()=>{const y=scrollY;if(mq.matches&&document.activeElement!==$('q')){if(y>ly+8&&y>240)top.classList.add('hide');else if(y<ly-8||y<120)top.classList.remove('hide')}else top.classList.remove('hide');ly=y},{passive:true});
+$('q').addEventListener('focus',()=>top.classList.remove('hide'));}
+addEventListener('claude:export',e=>e.detail.setRows('#grid',list.map(it=>({Nombre:it.n,Categoría:it.cap+' / '+it.sec+' / '+it.sub,Coste:it.coste||'',Daño:it.dano||'',Alcance:alcF(it.alc),Protección:it.prot||'',Peso:pesoF(it),Disponibilidad:it.disp||'',Habilidad:it.hab||'',Especial:it.esp||'',Página:it.p}))));
 
 /* load */
 (async()=>{
