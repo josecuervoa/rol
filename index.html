@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo CAEP</title>
-<meta name="claude:search" content="Catálogo interactivo de armas, armaduras y equipo personal para un juego de rol de ciencia ficción con dados d6. Se busca por nombre o código, se filtra por categoría, habilidad, disponibilidad, legalidad y rango de precios, y se ve cada pieza con su dibujo y estadísticas. Cada personaje tiene saldo, un inventario con lo que ya tiene, un pedido con licencias, mercado negro y tiradas, peso cargado, y se pueden guardar y cargar los personajes en un archivo. Hay un comparador y una vista de tabla para ver muchas piezas a la vez. Parecido a una tienda en línea o un catálogo de suministros.">
+<meta name="claude:search" content="Consulta rápida para un juego de rol de ciencia ficción con dados d6. Reúne el compendio de armas, armaduras y equipo y el manual de la Fuerza con sus 108 poderes, reglas y tablas. Un buscador común mira en los dos y cada resultado lleva su página. Se ponen los dados de cada habilidad y salen los poderes que se pueden usar, que muestran dificultades, código mínimo y efecto. El equipo se filtra por precio, tipo y legalidad, con inventario, pedido y comparador por personaje. Parecido a una pantalla del director de juego con tienda.">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 --line:light-dark(#d9d7d0,#2c3038);--band:#121317;--bandink:#f3f1ea;--acc:#e4002b;--acc2:light-dark(#b8001f,#ff4d68);--chip:light-dark(#ecebe6,#23272f);--well:#fff;--good:light-dark(#d8f0dc,#173b22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px}
+html{scroll-padding-top:200px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 body.lock{overflow:hidden}
 button,input,select{font:inherit;color:inherit}
@@ -48,7 +48,7 @@ h1 small{display:block;font-size:15px;font-weight:500;font-stretch:100%;color:#b
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tabs button[aria-selected=true] span{color:var(--mute)}
 .wrap{max-width:1400px;margin:0 auto;padding:20px max(4vw,16px) 60px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px}
-aside{align-self:start;position:sticky;top:130px;max-height:calc(100vh - 142px);overflow:auto;padding-right:4px}
+aside{align-self:start;position:sticky;top:184px;max-height:calc(100vh - 196px);overflow:auto;padding-right:4px}
 aside .ahead,aside .afoot{display:none}
 aside h3{font-size:14px;font-weight:700;margin:22px 0 8px;color:var(--mute)}
 aside h3:first-of-type{margin-top:0}
@@ -295,15 +295,86 @@ table.lst tr.incart td{background:var(--chip)}
  table.lst .im{display:none}
 }
 @media(prefers-reduced-motion:reduce){.top{transition:none}}
+/* manuales */
+.mine{border:1px solid #3a3d45;background:var(--band);color:var(--bandink);border-radius:14px;padding:14px 16px 16px;margin-bottom:18px}
+body:not(.fz) .mine,.mine[hidden]{display:none}
+.mine h2{margin:0;font-size:19px;font-weight:800;font-stretch:112%;line-height:1.2}
+.mine p{margin:4px 0 12px;font-size:14px;color:#c9c6bd}
+.mine .hs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mine .hs label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.mine select{width:100%;min-height:50px;border-radius:10px;border:2px solid #4a4d55;background:#1c1e24;color:#fff;padding:0 8px;font-size:18px;font-weight:700}
+.mine select.on{border-color:#f3f1ea}
+.mine .res{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:12px}
+.mine .res:empty{display:none}
+.mine .res b{font-size:17px}
+.mine .res label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.mine .res input{width:20px;height:20px;accent-color:var(--acc)}
+.mine .res button{border:0;background:none;color:#c9c6bd;text-decoration:underline;min-height:44px;padding:0;font-size:14px;margin-left:auto}
+.ab i.no{background:none!important;color:var(--mute);box-shadow:inset 0 0 0 1px var(--mute)}
+.verd{border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px;font-weight:600;background:var(--chip)}
+.verd.si{background:var(--good)}
+.hidn{margin:16px 0;text-align:center}
+#ftree h3{margin-top:18px}
+.mans{max-width:1400px;margin:0 auto 8px;display:flex;gap:6px}
+.mans button{border:1px solid #3a3d45;background:none;color:#b9b6ad;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;font-size:15px}
+.mans button[aria-pressed=true]{background:var(--bandink);color:#121317;border-color:var(--bandink)}
+.fz .vt,.fz #sort,.fz #cside,.fz #more{display:none}
+body:not(.fz) #fside{display:none}
+.cross{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:15px}
+.cross:empty{display:none}
+.cross .h{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.cross .all{border:0;background:none;color:var(--acc2);font-weight:700;min-height:44px;padding:0;text-align:right}
+.cross .it{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;border:0;border-top:1px solid var(--line);background:none;text-align:left;min-height:44px;padding:6px 0;font-weight:600}
+.cross .it:hover b{text-decoration:underline}
+.cross .it span{flex:none;color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap}
+.fh{font-size:18px;font-weight:800;font-stretch:112%;margin:26px 0 10px}
+.fh:first-child{margin-top:0}
+.fh small{font-weight:500;font-size:14px;color:var(--mute);font-stretch:100%;margin-left:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.fc{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.fc:hover{border-color:var(--ink)}
+.fc .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fc .t b{font-size:16px;line-height:1.25}
+.fc .t span{flex:none;color:var(--mute);font-size:13px;white-space:nowrap}
+.fc .x{font-size:14px;color:var(--mute);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fc mark,.ibody mark{background:light-dark(#ffe08a,#6b5200);color:inherit;border-radius:3px}
+.ab{display:flex;flex-wrap:wrap;gap:4px}
+.ab i{font-style:normal;font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--chip)}
+.ab .Controlar{background:#2a5fa8;color:#fff}.ab .Sentir{background:#2f7d45;color:#fff}.ab .Alterar{background:#b3401c;color:#fff}.ab .Concentración{background:#6d4596;color:#fff}
+.ftab{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:0 0 14px}
+.ftab h3{margin:0;font-size:17px}
+.ftab p{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+.tabs2{columns:2 420px;column-gap:14px}.tabs2 .ftab{break-inside:avoid;display:inline-block;width:100%}
+table.ft{border-collapse:collapse;width:100%;font-size:15px}
+table.ft th{text-align:left;color:var(--mute);font-size:13px;font-weight:600;padding:6px 10px 6px 0;vertical-align:bottom;border-bottom:1px solid var(--line)}
+table.ft td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.ft tr:last-child td{border-bottom:0}
+table.ft .n{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+#fdlg{width:min(720px,calc(100vw - 24px))}
+#fdlg .fbox{overflow:auto;max-height:calc(100dvh - 24px)}
+#fdlg h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 10px;font-weight:800;font-stretch:110%}
+#fdlg h3{font-size:16px;margin:18px 0 4px}
+#fdlg h4{font-size:14px;margin:10px 0 0;color:var(--mute)}
+#fdlg p{margin:0 0 10px}
+#fdlg ul{margin:0 0 10px;padding-left:20px}#fdlg li{margin-bottom:4px}
+#fdlg .lk{border:0;background:none;padding:0;color:var(--acc2);text-decoration:underline;text-align:left;display:inline}
+.fk{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 14px;margin:14px 0;font-size:15px}
+.fk dt{color:var(--mute);font-weight:600;padding:7px 0}.fk dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+.fmod{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:8px 0}
+.fmod summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:15px}
+.fmod summary::before{content:"+";width:20px}.fmod[open] summary::before{content:"−"}
+@media(max-width:600px){.mine{padding:12px}.mine .hs{grid-template-columns:repeat(2,minmax(0,1fr))}.fz .tabs button{flex:1;padding:10px 4px}.fz .tabs button span{display:none}.mans{margin-bottom:6px}.mans button{flex:1;padding:0 8px;font-size:14px}.fk{grid-template-columns:minmax(0,1fr)}.fk dt{padding:8px 0 0}.fk dd{padding:0 0 8px}}
+@media(max-width:480px){.fc{padding:10px 12px}.ftab{padding:12px}}
 </style>
 </head>
 <body>
-<div class="hero"><div><h1>Compendio de armas y equipo<small id="sub">Revisión 4 · julio 2026 · cargando catálogo…</small></h1></div></div>
+<div class="hero"><div><h1><span id="ttl">Compendio de armas y equipo</span><small id="sub">Revisión 4 · julio 2026 · cargando catálogo…</small></h1></div></div>
 <div class="top">
+ <div class="mans" role="group" aria-label="Manual"><button type="button" data-man="" aria-pressed="true">Equipo (CAEP)</button><button type="button" data-man="fuerza" aria-pressed="false">La Fuerza</button></div>
  <div class="row">
   <div class="search" id="sbox">
    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-   <input id="q" type="search" placeholder="Buscar: nombre, código (dl44), efecto…" autocomplete="off" aria-label="Buscar en el catálogo">
+   <input id="q" type="search" placeholder="Buscar en los dos manuales…" autocomplete="off" aria-label="Buscar en los dos manuales">
    <button class="clrq" id="clrq" type="button" aria-label="Borrar búsqueda">×</button>
   </div>
   <div class="hud">
@@ -319,6 +390,8 @@ table.lst tr.incart td{background:var(--chip)}
 <div class="wrap">
  <aside id="side" aria-label="Filtros">
   <div class="ahead"><b>Filtros</b><button class="ib" id="sidex" type="button" aria-label="Cerrar filtros">×</button></div>
+  <div id="fside"><h3>Secciones del manual</h3><div class="tree" id="ftree"></div></div>
+  <div id="cside">
   <h3>Categoría</h3>
   <div class="tree" id="tree"></div>
   <h3>Precio (créditos)</h3>
@@ -349,10 +422,12 @@ table.lst tr.incart td{background:var(--chip)}
     <li>Peso: hasta 20 kg no cuenta; la armadura computa la mitad.</li>
    </ul>
   </details>
+  </div>
   <div class="afoot"><button class="btn" id="sidego" type="button">Ver resultados</button></div>
  </aside>
 
  <main id="main">
+  <section class="mine" id="mine" aria-label="Tus habilidades de la Fuerza"></section>
   <div class="bar">
    <button id="filtbtn" type="button">Filtros <b id="filtn" hidden>0</b></button>
    <div class="count" id="count" aria-live="polite">…</div>
@@ -361,6 +436,7 @@ table.lst tr.incart td{background:var(--chip)}
   </div>
   <div class="quick" id="quick"></div>
   <div class="active" id="active"></div>
+  <div class="cross" id="cross"></div>
   <div class="grid" id="grid"></div>
   <button class="more" id="more" type="button" hidden>Mostrar más</button>
  </main>
@@ -380,6 +456,7 @@ table.lst tr.incart td{background:var(--chip)}
 </div>
 
 <dialog id="dlg" aria-label="Ficha de la pieza"></dialog>
+<dialog id="fdlg" aria-label="Ficha del manual de la Fuerza"></dialog>
 <dialog id="cmpdlg" aria-label="Comparar piezas"></dialog>
 <dialog id="namedlg" aria-label="Nombre del personaje"><form id="nameform" style="padding:22px;display:grid;gap:12px;min-width:min(360px,80vw)"><b id="namettl">Nuevo personaje</b><input id="nameinp" maxlength="40" style="min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px" aria-label="Nombre"><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn ghost" id="namecancel">Cancelar</button><button class="btn" type="submit">Guardar</button></div></form></dialog>
 <dialog id="iodlg" aria-label="Guardar o cargar personajes"><div class="ihead"><div class="crumb"><b style="color:var(--ink);font-size:18px">Guardar o cargar personajes</b></div><button class="ib" data-close aria-label="Cerrar">×</button></div>
@@ -571,6 +648,7 @@ function compute(){
   if(k)list.sort(k);else if(S.qw.length){list.forEach(it=>it._sc=score(it));list.sort((a,b)=>b._sc-a._sc||a.id-b.id)}
 }
 function apply(resetScroll){
+  if(FS.on)return applyF(resetScroll);
   compute();
   renderTabs();renderTree();renderChips();renderHist();renderActive();
   $('count').innerHTML=`${fmt(list.length)} <span>${list.length===1?'pieza':'piezas'}</span>`;
@@ -579,8 +657,9 @@ function apply(resetScroll){
   $('more').hidden=list.length<=S.shown;
   $('more').textContent=`Mostrar más (quedan ${fmt(list.length-S.shown)})`;
   fill();list.slice(0,S.shown).forEach(it=>need(it.img));
-  saveFilters();
-  if(resetScroll){const y=$('main').getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:Math.max(0,y)})}
+  if(dErr)$('grid').innerHTML=falta('el catálogo de equipo','catalogo.json');
+  renderCross();saveFilters();
+  if(resetScroll){const y=$('main').getBoundingClientRect().top+scrollY-topH();if(scrollY>y)scrollTo({top:Math.max(0,y)})}
 }
 function refilter(){S.shown=PAGE;apply(true)}
 function renderActive(){
@@ -596,6 +675,7 @@ function renderActive(){
   const nf=a.filter(x=>x[0]!=='q').length;$('filtn').hidden=!nf;$('filtn').textContent=nf;
 }
 function rm(k){
+  if(FS.on){if(k==='all'){S.q='';FS.g='';FS.f=''}else if(k==='q')S.q='';else if(k==='fg')FS.g='';else FS.f='';syncInputs();refilter();return}
   if(k==='all'){const so=S.sort;Object.assign(S,S0(),{sort:so,view:S.view});S.av=new Set();S.lg=new Set()}
   else if(k==='q')S.q='';else if(k==='quick')S.quick='';
   else if(k==='sub')S.sub='';else if(k==='sec'){S.sec='';S.sub=''}
@@ -606,6 +686,7 @@ function rm(k){
 }
 function syncInputs(){$('q').value=S.q;$('sbox').classList.toggle('has',!!S.q);$('pmin').value=S.pmin??'';$('pmax').value=S.pmax??'';$('kgmax').value=S.kg??'';$('onlyimg').checked=S.img;$('onlydmg').checked=S.dmg;$('afford').checked=S.afford}
 
+const topH=()=>document.querySelector(".top").offsetHeight+12;
 /* detail */
 let dq=1,dbm=false,cur=null;
 function openItem(id){
@@ -738,6 +819,7 @@ function openCmp(){
   fill();
 }
 function refreshCards(){
+  if(FS.on){applyF();renderHud();if($('cart').classList.contains('open'))renderDrawer();if(cur)renderBuy();if($('cmpdlg').open)openCmp();return}
   if(S.quick==='mine'||S.quick==='want'){compute();$('count').innerHTML=`${fmt(list.length)} <span>${list.length===1?'pieza':'piezas'}</span>`}
   if(D.length)renderChips();
   const y=scrollY;$('grid').innerHTML=list.length?'':`<div class="empty">Aquí no hay nada todavía.</div>`;$('grid').innerHTML=list.length?listHTML():$('grid').innerHTML;fill();scrollTo(0,y);
@@ -791,7 +873,7 @@ document.addEventListener('click',e=>{
   if(d.add){addCart(+d.add);return}
   if(d.have){addInv(+d.have);return}
   if(d.dhave!=null){addInv(cur.id,dq);return}
-  if(d.view){S.quick=d.view;openDrawer(false);$('dlg').open&&$('dlg').close();refilter();return}
+  if(d.view){setMan('');S.quick=d.view;openDrawer(false);$('dlg').open&&$('dlg').close();refilter();return}
   if(d.cmpRm){toggleCmp(+d.cmpRm);refreshCards();return}
   if(d.close!=null){t.closest('dialog').close();return}
   if(d.nav){nav(+d.nav);return}
@@ -816,7 +898,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='adj'){adj=+e.target.value||0;const p=e.target.selectionStart;renderDrawer();const a=$('adj');a.focus();try{a.setSelectionRange(p,p)}catch(x){}}});
 $('dlg').addEventListener('close',()=>{cur=null;history.replaceState(null,'',location.pathname+location.search)});
-for(const dl of [$('dlg'),$('cmpdlg'),$('namedlg')])dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
+for(const dl of [$('fdlg'),$('dlg'),$('cmpdlg'),$('namedlg')])dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
 $('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){nav(-1);e.preventDefault()}if(e.key==='ArrowRight'){nav(1);e.preventDefault()}});
 let qt;$('q').addEventListener('input',e=>{$('sbox').classList.toggle('has',!!e.target.value);clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();if(S.q&&!['rel','pa','pd','n','dmg','dpc','kg'].includes(S.sort))S.sort='rel';refilter()},150)});
 $('clrq').addEventListener('click',()=>{S.q='';syncInputs();refilter();$('q').focus()});
@@ -858,7 +940,7 @@ let exw='one',imData=null;
 function exportObj(){
   const ps=exw==='all'?Object.values(P.list):[me()];
   const names={};for(const p of ps)for(const id of [...Object.keys(p.cart||{}),...Object.keys(p.inv||{})])if(byId[id])names[id]=byId[id].n;
-  return {app:'caep',v:1,guardado:new Date().toLocaleString('es-ES'),personajes:ps.map(p=>({nombre:p.name,saldo:p.saldo??null,inventario:p.inv||{},pedido:p.cart||{}})),nombres:names};
+  return {app:'caep',v:1,guardado:new Date().toLocaleString('es-ES'),personajes:ps.map(p=>({nombre:p.name,saldo:p.saldo??null,inventario:p.inv||{},pedido:p.cart||{},...(p.fz?{fuerza:p.fz}:{})})),nombres:names};
 }
 function exportName(){const d=new Date(),z=n=>String(n).padStart(2,'0');const who=exw==='all'?'todos':fold(me().name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'personaje';return `caep-${who}-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}.json`}
 $('exwho').addEventListener('click',e=>{const b=e.target.closest('[data-exw]');if(!b)return;exw=b.dataset.exw;$('exwho').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
@@ -883,6 +965,7 @@ $('imlist').addEventListener('click',e=>{if(e.target.id!=='imgo'||!imData)return
   const prev=snapshot();let n=0,last=null;
   $('imlist').querySelectorAll('[data-imi]').forEach(cb=>{if(!cb.checked)return;const i=+cb.dataset.imi,p=imData.personajes[i];
     const data={name:String(p.nombre||'Personaje').slice(0,40),saldo:p.saldo==null||isNaN(+p.saldo)?null:+p.saldo,inv:{},cart:{}};
+    if(p.fuerza&&typeof p.fuerza==='object'){data.fz={};for(const h of HB){const v=Math.floor(+p.fuerza[h]);if(v>=3&&v<=47)data.fz[h]=v}}
     for(const [k,v] of Object.entries(remap(p.inventario,imData.nombres)))if(+v>0)data.inv[k]=Math.floor(+v);
     for(const [k,v] of Object.entries(remap(p.pedido,imData.nombres)))if(v&&+v.q>0)data.cart[k]={q:Math.floor(+v.q),bm:!!v.bm};
     const mode=$('imlist').querySelector(`[data-imm="${i}"]`)?.value;const ex=Object.entries(P.list).find(([k,q])=>q.name===data.name);
@@ -898,14 +981,202 @@ addEventListener('scroll',()=>{const y=scrollY;if(mq.matches&&document.activeEle
 $('q').addEventListener('focus',()=>top.classList.remove('hide'));}
 addEventListener('claude:export',e=>e.detail.setRows('#grid',list.map(it=>({Nombre:it.n,Categoría:it.cap+' / '+it.sec+' / '+it.sub,Coste:it.coste||'',Daño:it.dano||'',Alcance:alcF(it.alc),Protección:it.prot||'',Peso:pesoF(it),Disponibilidad:it.disp||'',Habilidad:it.hab||'',Especial:it.esp||'',Página:it.p}))));
 
+/* ---- La Fuerza: poderes (k 'p'), reglas ('r') y tablas ('t') de fuerza.json ---- */
+const FS=Object.assign({on:false,tab:'',g:'',f:''},store.get('fuerza',{}));
+let dErr=false,F=[],fById={},fList=[],fcur=null,fErr=false,subTxt=$('sub').textContent;
+const FT=[['','Todo'],['p','Poderes'],['r','Reglas'],['t','Tablas']];
+const FQ=[['act','Se pueden mantener activos'],['plo','Pueden dar PLO'],['lum','Dan puntos luminosos'],['osc','Dan puntos oscuros']];
+const up=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const words=q=>fold(q).replace(/[^a-z0-9ñ\s]/g,' ').split(/\s+/).filter(Boolean).map(stem);
+const stt=s=>words(s).join(' ');
+function subC(t){subTxt=t;if(!FS.on)$('sub').textContent=t}
+const fpag=x=>`pág. ${x.p}${x.p2>x.p?'–'+x.p2:''}`;
+function ffl(x,k){
+  if(!k)return true;if(x.k!=='p')return false;
+  if(k==='act')return /^(sí|puede)/i.test(x.act);
+  if(k==='plo')return !/^no\.?$/i.test(x.plo);
+  if(k==='lum')return /luminoso|luz/i.test(x.pts);
+  return /oscuro/i.test(x.pts);
+}
+function fhit(x){const num=S.q.trim().match(/^\d(\.\d+)+\.?$/);if(num)return x.k==='r'&&(x.num+'.').startsWith(num[0].replace(/\.?$/,'.'));for(const w of S.qw)if(!x._t.includes(w)&&!x._c.includes(w))return false;return true}
+function fscore(x){let s=0;for(const w of S.qw){const i=(' '+x._n).indexOf(' '+w);s+=i===0?14:i>0?12:x._n.includes(w)||x._c.includes(w)?9:x._a.includes(w)?7:1}return s+(x.k==='p'?.5:0)}
+/* códigos del personaje, en pips (3D+1 = 10), guardados con el personaje */
+const HB=['Controlar','Sentir','Alterar','Concentración'];
+const pips=c=>{const m=String(c).match(/(\d+)D(?:\+(\d))?/);return m?m[1]*3+ +(m[2]||0):0};
+const cod=n=>n?Math.floor(n/3)+'D'+(n%3?'+'+n%3:''):'nada';
+const myC=()=>me().fz||{};
+const hasC=()=>HB.some(h=>myC()[h]>0);
+const lacks=x=>Object.entries(x.cm).filter(([h,c])=>(myC()[h]||0)<pips(c));
+const can=x=>x.k!=='p'||!lacks(x).length;
+const onlyMine=()=>FS.only!==false&&hasC();
+function renderMine(){
+  const el=$('mine');el.hidden=FS.tab==='r'||FS.tab==='t';
+  if(!el.firstChild){
+    let o='<option value="0">No la tengo</option>';for(let n=3;n<=47;n++)o+=`<option value="${n}">${cod(n)}</option>`;
+    el.innerHTML=`<h2>Ver solo los poderes que puedo usar (opcional)</h2><p id="minep"></p><div class="hs">${HB.map((h,i)=>`<label for="hb${i}">${h}<select id="hb${i}" data-hb="${h}">${o}</select></label>`).join('')}</div><div class="res" id="miner" aria-live="polite"></div>`;
+  }
+  $('minep').textContent=hasC()?`Dados de ${me().name}. Si los borras, vuelves a ver todos los poderes.`:'Si no pones nada, ves el manual entero. Si pones tus dados en cada habilidad, salen solo los poderes que alcanzas.';
+  HB.forEach((h,i)=>{const v=myC()[h]||0;$('hb'+i).value=v;$('hb'+i).classList.toggle('on',v>0)});
+  const P=F.filter(x=>x.k==='p'),n=P.filter(can).length;
+  if(!hasC()||!F.length){$('miner').innerHTML='';return}
+  if(!$('onlym'))$('miner').innerHTML='<b id="minen"></b><label><input type="checkbox" id="onlym"> Ver solo esos</label><button type="button" id="minex">Borrar mis dados</button>';
+  $('minen').textContent=`Puedes usar ${n} de ${P.length} poderes`;$('onlym').checked=onlyMine();
+}
+const byF=(a,b)=>b._sc-a._sc||a._i-b._i;
+function fmatch(x,skip,all){return (skip==='tab'||!FS.tab||x.k===FS.tab)&&(skip==='g'||!FS.g||x.k+x.g===FS.g)&&ffl(x,FS.f)&&fhit(x)&&(all||!onlyMine()||can(x))}
+const falta=(q,f)=>`<div class="empty"><b>No se pudo cargar ${q}.</b><br>Falta el archivo ${f}. Si has abierto index.html suelto, abre la web completa: este archivo no funciona solo.<br>Si ya estás en la web, recarga la página.</div>`;
+function setMan(m){
+  FS.on=m==='fuerza';document.body.classList.toggle('fz',FS.on);
+  document.querySelectorAll('[data-man]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.man==='fuerza')===FS.on));
+  $('ttl').textContent=FS.on?'Manual del Usuario de la Fuerza':'Compendio de armas y equipo';
+  $('sub').textContent=FS.on?'Versión 5.0 · poderes, reglas y tablas, con la página del PDF':subTxt;
+  $('cross').innerHTML='';store.set('fuerza',FS);
+}
+/* resalta en el texto las palabras buscadas, sin tocar el original */
+function hl(t){
+  if(!S.qw.length)return esc(t);
+  const f=[...t].map(c=>fold(c)[0]||' ').join('');const on=new Uint8Array(t.length);
+  if(f.length!==t.length)return esc(t);
+  for(const w of S.qw){if(w.length<3)continue;for(let i=f.indexOf(w);i>=0;i=f.indexOf(w,i+1))if(!i||!/[a-z0-9]/.test(f[i-1]))for(let j=i;j<i+w.length;j++)on[j]=1}
+  let h='',o=0;for(let i=0;i<t.length;i++){if(on[i]!==o){h+=on[i]?'<mark>':'</mark>';o=on[i]}h+=esc(t[i])}return h+(o?'</mark>':'');
+}
+function fsnip(x){
+  const full=x._x;if(S.qw.length){const f=[...full].map(c=>fold(c)[0]||' ').join('');let at=-1;
+    for(const w of S.qw){if(w.length<3||x._n.includes(w))continue;const m=f.search(new RegExp('(^|[^a-z0-9])'+w));if(m>=0&&(at<0||m<at))at=m}
+    if(at>60){const s=full.lastIndexOf(' ',at-40)+1;return '… '+hl(full.slice(s,s+220))}}
+  return hl(full.slice(0,220));
+}
+const abil=x=>`<div class="ab">${Object.entries(x.cm).map(([k,v])=>`<i class="${esc(k)}${hasC()&&(myC()[k]||0)<pips(v)?' no':''}">${esc(k)} ${esc(v)}</i>`).join('')}${ffl(x,'act')?'<i>Activable</i>':''}${ffl(x,'plo')?'<i>PLO</i>':''}</div>`;
+function ftable(t){return `<table class="ft"><thead><tr>${t.cab.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.f.map(r=>`<tr>${r.map((c,i)=>`<td class="${/^[–+-]?[\d.]+D?$|^–$/.test(c)?'n':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>${t.nota?`<p class="note">${esc(t.nota)}</p>`:''}`}
+function fcard(x){
+  if(x.k==='p')return `<button type="button" class="fc" data-f="${x.id}"><span class="t"><b>${hl(x.n)}</b><span>${fpag(x)}</span></span>${abil(x)}<span class="x">${fsnip(x)}</span></button>`;
+  return `<button type="button" class="fc" data-f="${x.id}"><span class="t"><b>${x.num?esc(x.num)+' ':''}${hl(x.n)}</b><span>${x.k==='t'?'Tabla · ':'Regla · '}${fpag(x)}</span></span><span class="x">${fsnip(x)}</span></button>`;
+}
+const ftabC=t=>`<section class="ftab"><h3>${hl(t.n)}</h3><p>${esc(t.intro)} <span>(${fpag(t)})</span></p>${ftable(t)}</section>`;
+function applyF(resetScroll){
+  renderMine();
+  S.qw=words(S.q);
+  fList=F.filter(x=>fmatch(x));
+  if(S.qw.length){fList.forEach(x=>x._sc=fscore(x));fList.sort(byF)}
+  const c={};for(const x of F)if(fmatch(x,'tab')){c[x.k]=(c[x.k]||0)+1;c['']=(c['']||0)+1}
+  $('tabs').innerHTML=FT.map(([k,l])=>`<button role="tab" data-ftab="${k}" aria-selected="${FS.tab===k}">${l}<span>${c[k]||0}</span></button>`).join('');
+  const gs=new Map();for(const x of F){if(x.k==='t'||(FS.tab&&x.k!==FS.tab))continue;const k=x.k+x.g;if(!gs.has(k))gs.set(k,{x,n:0});if(fmatch(x,'g'))gs.get(k).n++}
+  let h=`<button class="sec ${FS.g?'':'on'}" data-fg="">Todas las secciones</button>`,lk='';
+  for(const [k,o] of gs){if(o.x.k!==lk){lk=o.x.k;h+=`<h3>${lk==='p'?'Poderes, por habilidad':'Reglas, por capítulo'}</h3>`}
+    h+=`<button class="${FS.g===k?'on':''} ${o.n?'':'zero'}" data-fg="${esc(k)}">${o.x.k==='r'?o.x.cap+'. ':''}${esc(o.x.g)}<i>${o.n}</i></button>`}
+  $('ftree').innerHTML=h;
+  $('quick').innerHTML=FS.tab==='r'||FS.tab==='t'?'':FQ.map(([k,l])=>`<button type="button" class="${FS.f===k?'on':''}" data-ff="${k}" aria-pressed="${FS.f===k}">${l}</button>`).join('');
+  const a=[];if(S.q)a.push(['q',`«${S.q}»`]);if(FS.g)a.push(['fg',FS.g.slice(1)]);if(FS.f)a.push(['ff',FQ.find(q=>q[0]===FS.f)[1]]);
+  $('active').innerHTML=a.map(([k,l])=>`<button data-rm="${k}" aria-label="Quitar filtro ${esc(l)}">${esc(l)}</button>`).join('')+(a.length>1?'<button class="clr" data-rm="all">Quitar todos</button>':'');
+  const nf=a.filter(x=>x[0]!=='q').length;$('filtn').hidden=!nf;$('filtn').textContent=nf;
+  const res=n=>`${n} <span>${n===1?'resultado':'resultados'}</span>`;
+  $('count').innerHTML=F.length?res(fList.length):fErr?'':'Cargando…';$('sidego').textContent=`Ver ${fList.length} ${fList.length===1?'resultado':'resultados'}`;
+  const g=$('grid');g.className='';$('more').hidden=true;
+  if(!F.length)g.innerHTML=fErr?falta('el manual de la Fuerza','fuerza.json'):'';
+  else if(!fList.length)g.innerHTML=`<div class="empty">${onlyMine()&&F.some(x=>fmatch(x,'',true))?'Entre los poderes que puedes usar, nada coincide':'Nada coincide'}${S.q?` con «${esc(S.q)}»`:''}.</div>`;
+  else if(S.qw.length)g.innerHTML=`<div class="fgrid">${fList.map(fcard).join('')}</div>`;
+  else{
+    const T=fList.filter(x=>x.k==='t');let o='';
+    if(FS.tab==='t')o=`<div class="tabs2">${T.map(ftabC).join('')}</div>`;
+    else{
+      const sec=new Map();for(const x of [...T,...fList.filter(x=>x.k!=='t')]){const k=x.k==='t'?'Tablas de consulta':x.k==='p'?'Poderes de '+x.g:`Capítulo ${x.cap}. ${x.g}`;if(!sec.has(k))sec.set(k,[]);sec.get(k).push(x)}
+      for(const [k,xs] of sec)o+=`<h2 class="fh">${esc(k)}<small>${xs.length}</small></h2><div class="fgrid">${xs.map(fcard).join('')}</div>`;
+    }
+    g.innerHTML=o;
+  }
+  const hid=onlyMine()?F.filter(x=>!can(x)&&fmatch(x,'',true)).length:0;
+  if(hid&&F.length)g.insertAdjacentHTML('beforeend',`<div class="hidn"><button type="button" class="btn ghost" id="showall">${hid===1?'Ver también 1 poder que no alcanzas':`Ver también ${hid} poderes que no alcanzas`}</button></div>`);
+  renderCross();store.set('fuerza',FS);saveFilters();
+  if(resetScroll){const y=$('main').getBoundingClientRect().top+scrollY-topH();if(scrollY>y)scrollTo({top:Math.max(0,y)})}
+}
+/* el buscador mira siempre en los dos manuales: aquí sale lo que hay en el otro */
+function renderCross(){
+  const el=$('cross');if(!S.qw||!S.qw.length){el.innerHTML='';return}
+  const o=FS.on?D.filter(hit):F.filter(fhit);if(!o.length){el.innerHTML='';return}
+  o.forEach(x=>x._sc=FS.on?score(x):fscore(x));o.sort(FS.on?(a,b)=>b._sc-a._sc||a.id-b.id:byF);
+  el.innerHTML=`<div class="h"><span>También en ${FS.on?'el catálogo de equipo':'el manual de la Fuerza'}</span><button type="button" class="all" data-goman="${FS.on?'':'fuerza'}">${o.length>3?`Ver los ${o.length}`:'Verlo allí'}</button></div>`+
+   o.slice(0,3).map(x=>FS.on?`<button type="button" class="it" data-open="${x.id}"><b>${esc(x.n)}</b><span>CAEP, pág. ${x.p}</span></button>`:`<button type="button" class="it" data-f="${x.id}"><b>${esc(x.n)}</b><span>La Fuerza, ${fpag(x)}</span></button>`).join('');
+}
+/* enlaces entre poderes; Luz y Protección quedan fuera porque son palabras corrientes en el texto */
+let fRe=null;const fName={};
+const fkey=s=>fold(s).replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');
+function fLinks(){
+  const ns=[];for(const x of F)if(x.k==='p'&&!['Luz','Protección'].includes(x.n)){fName[fkey(x.n)]=x.id;ns.push(x.n)}
+  fName['trance curativo']='p19';ns.push('Trance curativo');
+  ns.sort((a,b)=>b.length-a.length);
+  const ci=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ ?\/ ?/g,'\\s*/\\s*');
+  fRe=new RegExp('('+ns.map(ci).join('|')+')(?![\\p{L}])','giu');
+}
+function ftxt(t,self){
+  let h='',l=0;for(const m of t.matchAll(fRe)){const id=fName[fkey(m[0])];if(!id||id===self||(m.index&&/\p{L}/u.test(t[m.index-1])))continue;
+    if(!m[0].includes(' ')&&!/^\p{Lu}/u.test(m[0]))continue;
+    if(!m[0].includes(' ')&&/(^|[.:] ?)$/.test(t.slice(0,m.index)))continue;
+    h+=hl(t.slice(l,m.index))+`<a class="lk" href="#fuerza-${id}" data-f="${id}">${esc(m[0])}</a>`;l=m.index+m[0].length}
+  return h+hl(t.slice(l));
+}
+function fbody(ps,self){let h='',ul=false;for(const [k,t] of ps){if(k==='li'&&!ul){h+='<ul>';ul=true}if(k!=='li'&&ul){h+='</ul>';ul=false}
+  h+=k==='t'?`<div class="ftab"><h3 style="margin:0">${esc(fById[t].n)}</h3>${ftable(fById[t])}</div>`:k==='li'?`<li>${ftxt(t,self)}</li>`:`<p>${ftxt(up(t),self)}</p>`}return h+(ul?'</ul>':'')}
+function openF(id){
+  const x=fById[id];if(!x)return;fcur=x;const i=fList.indexOf(x);let b='';
+  if(x.k==='p'){
+    const dt=x.dif.map(([,r])=>r.map(z=>z[1]).join(' ')).join(' ');
+    const mods=[];if(/proximidad|distancia/i.test(dt))mods.push('t-prox');if(/relaci/i.test(dt))mods.push('t-rel');
+    b=`${abil(x)}<h3>Dificultad</h3>${x.dif.map(([h,r])=>`${h?`<h4>${esc(h)}</h4>`:''}<table class="ft"><tbody>${r.map(([n,t])=>n?`<tr><td class="n" style="width:3.4em">${esc(n)}</td><td>${hl(t)}</td></tr>`:`<tr><td colspan="2">${ftxt(up(t),x.id)}</td></tr>`).join('')}</tbody></table>`).join('')}
+     ${mods.map(m=>`<details class="fmod"><summary>${esc(fById[m].n)}</summary>${ftable(fById[m])}</details>`).join('')}
+     <h3>Efecto</h3>${fbody(x.ef,x.id)}
+     <dl class="fk"><dt>Código mínimo</dt><dd>${esc(x.cmt)}</dd><dt>Poder activado</dt><dd>${esc(up(x.act))}</dd><dt>Puntos luminosos / oscuros</dt><dd>${esc(up(x.pts))}</dd><dt>PLO</dt><dd>${esc(up(x.plo))}</dd></dl>`;
+    if(hasC()){const l=lacks(x);b=`<p class="verd ${l.length?'':'si'}">${l.length?'No lo alcanzas: '+l.map(([h,c])=>`necesitas ${esc(h)} ${esc(c)} y tienes ${cod(myC()[h]||0)}`).join('; ')+'.':'Puedes usarlo con tus dados.'+(x.id==='p13'?' Solo lo conocen los Baadu.':'')}</p>`+b}
+  }else if(x.k==='r')b=fbody(x.tx,x.id);
+  else b=`<p>${esc(x.intro)}</p>${ftable(x)}`;
+  const crumb=x.k==='p'?`Poder ${x.num} · ${x.g}`:x.k==='r'?`Capítulo ${x.cap} · ${x.g}`:`Tabla · regla ${x.ref}`;
+  $('fdlg').innerHTML=`<div class="fbox"><div class="ihead"><div class="crumb">${esc(crumb)}</div>
+    <button class="ib" type="button" data-fnav="-1" ${i>0?'':'disabled'} aria-label="Anterior" title="Anterior (←)">‹</button><button class="ib" type="button" data-fnav="1" ${i>=0&&i<fList.length-1?'':'disabled'} aria-label="Siguiente" title="Siguiente (→)">›</button><button class="ib" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="ibody"><h2>${x.k==='r'?esc(x.num)+' ':''}${esc(x.n)}</h2>${b}<div class="note">Manual del Usuario de la Fuerza 5.0, ${fpag(x)} del PDF.</div></div></div>`;
+  if(!$('fdlg').open)$('fdlg').showModal();
+  $('fdlg').querySelector('.fbox').scrollTop=0;if(location.hash!=='#fuerza-'+id)history.replaceState(null,'','#fuerza-'+id);
+}
+function fnav(d){const n=fList[fList.indexOf(fcur)+d];if(fcur&&fList.includes(fcur)&&n)openF(n.id)}
+$('fdlg').addEventListener('close',()=>{fcur=null;history.replaceState(null,'',location.pathname+location.search)});
+$('fdlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){fnav(-1);e.preventDefault()}if(e.key==='ArrowRight'){fnav(1);e.preventDefault()}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a[data-f]');if(!t)return;const d=t.dataset;
+  if(t.id==='minex'){const prev=snapshot();delete me().fz;saveP();applyF();undoable('Dados borrados',prev);return}
+  if(t.id==='showall'){FS.only=false;applyF();return}
+  if(d.man!=null){setMan(d.man);S.shown=PAGE;apply(true);return}
+  if(d.goman!=null){if(d.goman)Object.assign(FS,{tab:'',g:'',f:''});else rm0();setMan(d.goman);S.shown=PAGE;apply();scrollTo(0,0);return}
+  if(d.ftab!=null){FS.tab=d.ftab;FS.g='';if(FS.tab==='r'||FS.tab==='t')FS.f='';applyF(true);return}
+  if(d.fg!=null){FS.g=d.fg;if(d.fg[0]==='r')FS.f='';applyF(true);return}
+  if(d.ff){FS.f=FS.f===d.ff?'':d.ff;if(FS.f&&FS.g[0]==='r')FS.g='';applyF(true);return}
+  if(d.f){e.preventDefault();openF(d.f);return}
+  if(d.fnav)fnav(+d.fnav);
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.hb){me().fz={...myC(),[t.dataset.hb]:+t.value};saveP();if(+t.value)FS.only=true;FS.tab='p';if(FS.g[0]==='r')FS.g='';applyF()}
+  if(t.id==='onlym'){FS.only=t.checked;applyF()}
+});
+/* quita los filtros del catálogo y conserva la búsqueda, para que «Ver los N» enseñe esos N */
+function rm0(){const {q,sort,view}=S;Object.assign(S,S0(),{q,sort,view});S.av=new Set();S.lg=new Set();syncInputs()}
+const fHash=()=>{const m=location.hash.match(/^#fuerza-([a-z0-9-]+)$/);if(m)openF(m[1])};
+addEventListener('hashchange',fHash);
+S.qw=words(S.q);setMan(FS.on?'fuerza':'');syncInputs();if(FS.on)applyF();
+fetch('fuerza.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  F=j.items;F.forEach((x,i)=>{
+    fById[x.id]=x;x._i=i;x._n=stt((x.num&&x.k==='r'?x.num+' ':'')+x.n);x._a=stt((x.al||'')+' '+(x.g||''));x._c=fold(x.n).replace(/[^a-z0-9]/g,'');
+    x._x=x.k==='p'?x.ef.map(p=>up(p[1])).join(' '):x.k==='r'?x.tx.filter(p=>p[0]!=='t').map(p=>p[1]).join(' '):x.intro+' '+x.f.map(r=>r[0]).join(' · ');
+    x._t=' '+stt([x.n,x.al,x.g,x._x,x.k==='p'?[x.pts,x.plo,x.act,x.dif.map(d=>d[1].map(r=>r.join(' ')).join(' ')).join(' ')].join(' '):x.k==='t'?x.f.map(r=>r.join(' ')).join(' '):''].join(' '));
+  });
+  fLinks();if(FS.on)applyF();else renderCross();fHash();
+}).catch(()=>{fErr=true;if(FS.on)applyF()});
+
 /* load */
 (async()=>{
   try{
     const r=await fetch('catalogo.json');
     const total=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
-    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('sub').textContent=`Revisión 4 · julio 2026 · cargando catálogo… ${Math.round(got/1024)} KB${total?' de '+Math.round(total/1024)+' KB':''}`}
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;subC(`Revisión 4 · julio 2026 · cargando catálogo… ${Math.round(got/1024)} KB${total?' de '+Math.round(total/1024)+' KB':''}`)}
     const J=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));D=J.items;PACKOF=J.packOf;NP=J.packs;
-  }catch(err){$('sub').textContent='No se pudo cargar el catálogo.';return}
+  }catch(err){subC('No se pudo cargar el catálogo.');dErr=true;if(!FS.on)apply();return}
   for(const it of D){
     if(/\bilegal\b/i.test(it.disp||''))it.lg='Ilegal';
     byId[it.id]=it;
@@ -915,7 +1186,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#grid',list.map(it=>({Nomb
     it._c=fold(it.n+' '+(it.tipo||'')).replace(/[^a-z0-9]/g,'');
   }
   const pr=D.filter(i=>i.c!=null).map(i=>i.c);
-  $('sub').textContent=`Revisión 4 · julio 2026 · ${fmt(D.length)} piezas de ${fmt(Math.min(...pr))} a ${fmt(Math.max(...pr))} créditos`;
+  subC(`Revisión 4 · julio 2026 · ${fmt(D.length)} piezas de ${fmt(Math.min(...pr))} a ${fmt(Math.max(...pr))} créditos`);
   for(const p of Object.values(P.list)){p.cart=p.cart||{};p.inv=p.inv||{}}
   cmp=cmp.filter(id=>byId[id]);store.set('cmp',cmp);
   syncInputs();apply();renderHud();
